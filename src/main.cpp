@@ -1,11 +1,13 @@
 #include <SDL3/SDL.h>
 #include <iostream>
+#include "fire_manager.hpp"
 
 #define WIDTH 320
 #define HEIGHT 200
 
 #define SCALER 4
 
+#define FIRE_SPREAD_CHANCE 70
 #define FPS_TARGET 15
 
 uint32_t framebuffer[WIDTH * HEIGHT];
@@ -84,13 +86,13 @@ int main(){
 
     SDL_SetTextureScaleMode(texture, SDL_SCALEMODE_NEAREST);
 
-    uint32_t Paleta[6] = {0XFFFFFF, 0XFFDDDD, 0XEEAAAA, 0XBB8888, 0X553333, 0x000000};
+    uint32_t Paleta[6] = {0X000000, 0X553333, 0XBB8888, 0XEEAAAA, 0XFFDDDD, 0XFFFFFF};
 
-    uint8_t Fogo[WIDTH * HEIGHT] = {5};
-    for(int i=0; i<WIDTH * HEIGHT; i++){
-        Fogo[i] = 5;
+    Fogo fogo(WIDTH, HEIGHT, Paleta, 6, FIRE_SPREAD_CHANCE);
+
+    for(int i=0; i<WIDTH; i++){
+        fogo.set_temp(i, HEIGHT-1, 5);
     }
-
 
 
 
@@ -116,43 +118,14 @@ int main(){
 
         /*  Here we can manipulate our framebuffer array as we wish...  */
 
-        for(int i=0; i<WIDTH; i++){
-            Fogo[((HEIGHT-1) * WIDTH) + i] = 0;
-        }
-
-        for(int y=HEIGHT-2; y>= 0; y--){
-
-            bool ModificouFogo = false;
-
-            for(int x=0; x<WIDTH; x++){
-                if(Fogo[((y+1) * WIDTH) + x] == 6){
-                    //Em baixo ja esta a temperatura minima
-                    continue;
-                }
-
-                if((rand() % 10) < 7){
-                    //Copia temperatura de baixo
-                    Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x];
-                }
-                else{
-                    //Esfria da temperatura de baixo
-                    Fogo[(y * WIDTH) + x] = Fogo[((y+1) * WIDTH) + x] + 1;
-                }
-
-                ModificouFogo = true;
-
-            }
-            if(!ModificouFogo){
-                //Nao foi modificada nenhuma temperatura, nao faz sentido checar mais acima
-                break;
-            }
-        }
+        fogo.tick();
 
         clear(0x000000);
 
+        uint8_t* vetor = fogo.get_fogo();
         for(int y=0; y<HEIGHT; y++){
             for(int x=0; x<WIDTH; x++){
-                put_pixel(x, y, Paleta[Fogo[(y*WIDTH) + x]]);
+                put_pixel(x, y, Paleta[vetor[(y*WIDTH) + x]]);
             }
         }
 
