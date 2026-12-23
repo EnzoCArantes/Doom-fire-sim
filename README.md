@@ -1,5 +1,6 @@
 # Doom fire
-Neste repositório explorei a famosa simulação de fogo conhecida como "Doom fire", recriando-a em C++ usando a biblioteca SDL3 para expor os gráficos.
+Neste repositório explorei a famosa simulação de fogo conhecida como "Doom fire", recriando-a em C++ usando a biblioteca SDL3 para expor os gráficos. A lógica por trás do funcionamento da janela foi
+feita seguindo as instruções do tutorial [pixels in C](https://www.youtube.com/watch?v=wDWKUvTKCaw&list=WL&index=4&t=5431s).
 
 Com essa experiência, pude aprender um pouco sobre essa biblioteca e percebi na prática o impacto resultante da aplicação de boas práticas de programação, tornando muito facil o desenvolvimento de 
 novas mecânicas e a alteração daquelas já existentes, garantindo um grau de personalização que torna todo o processo muito mais educativo e lúdico.
